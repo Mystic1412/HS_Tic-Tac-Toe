@@ -10,9 +10,12 @@ def UserMove():
   global UsedNum
   global UserPickedNum
   userX = int(input("Pick a number for your position: "))
-  while(userX in UsedNum) == True:
-    print("try again")
+  while (userX in UsedNum) == True:
+    print("\ntry again")
     userX = int(input("Pick a number for your position: "))
+  while userX > 9:
+    print("\ntry again")
+    userX = int(input("Pick a number between 1-9: "))
   if (userX in UsedNum) == False:
     UsedNum.append(userX)
     UserPickedNum.append(userX)
