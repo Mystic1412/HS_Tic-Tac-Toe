@@ -113,54 +113,55 @@ while len(UsedNum) != 9 and KeepGoing == True:
   D1win = 0
   D2win = 0
   
-  for value in row1:
-    if value in UserPickedNum:
+  for value in UserPickedNum:
+    if value in row1:
       R1win += 1
       if R1win == 3:
         print("r1 wins")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in row2:
       R2win += 1
       if R2win == 3:
         print("r2 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in row3:
       R3win += 1
       if R3win == 3:
         print("r3 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in column1:
       C1win += 1
       if C1win == 3:
         print("c1 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in column2:
       C2win += 1
       if C2win == 3:
         print("c2 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in column3:
       C3win += 1
       if C3win == 3:
         print("c3 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in d1:
       D1win += 1
       if D1win == 3:
         print("d1 win")
         KeepGoing = False
         
-    if value in UserPickedNum:
+    if value in d2:
       D2win += 1
       if D2win == 3:
         print("d2 win")
         KeepGoing = False
+    
         
 if len(UsedNum) == 9:
   print("You Tied")
