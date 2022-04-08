@@ -5,6 +5,7 @@ print(board)
 print("\n--------------------------------------------\n")
 UsedNum = []
 UserPickedNum = []
+
 def UserMove():
   global board
   global UsedNum
@@ -41,17 +42,19 @@ def UserMove():
   print()
   print(board)
   print("\n--------------------------------------------\n")
-  print(UsedNum)
 
+CompPickedNum = []
 def CompMove():
   global board
   global UsedNum
+  global CompPickedNum
   CompO = random.randint(1,9)
   while(CompO in UsedNum) == True:
     CompO = random.randint(1,9)
   if (CompO in UsedNum) == False:
     print("Computer picked:", CompO)
     UsedNum.append(CompO)
+    CompPickedNum.append(CompO)
     if CompO == 1:
       board = board.replace("1", "O")
     elif CompO == 2:
@@ -71,7 +74,6 @@ def CompMove():
     elif CompO == 9:
       board = board.replace("9", "O")
   print()
-  print(CompO)
   print(board)
   print("\n--------------------------------------------\n")
 
@@ -93,10 +95,18 @@ d1 = [1,5,9]
 d2 = [3,6,9]
 
 
-
-print(UserPickedNum)
 KeepGoing = True
 
+def Win():
+  global KeepGoing
+  print("YOU WIN!")
+  KeepGoing = False
+  
+def CompWin():
+  global KeepGoing
+  print("COMPUTER WIN!")
+  KeepGoing = False
+  
 while len(UsedNum) != 9 and KeepGoing == True:   
   if Comp_or_Human == 0:
     UserMove()
@@ -117,53 +127,90 @@ while len(UsedNum) != 9 and KeepGoing == True:
     if value in row1:
       R1win += 1
       if R1win == 3:
-        print("r1 wins")
-        KeepGoing = False
+        Win()
         
     if value in row2:
       R2win += 1
       if R2win == 3:
-        print("r2 win")
-        KeepGoing = False
+        Win()
         
     if value in row3:
       R3win += 1
       if R3win == 3:
-        print("r3 win")
-        KeepGoing = False
+        Win()
         
     if value in column1:
       C1win += 1
       if C1win == 3:
-        print("c1 win")
-        KeepGoing = False
+        Win()
         
     if value in column2:
       C2win += 1
       if C2win == 3:
-        print("c2 win")
-        KeepGoing = False
+        Win()
         
     if value in column3:
       C3win += 1
       if C3win == 3:
-        print("c3 win")
-        KeepGoing = False
+        Win()
         
     if value in d1:
       D1win += 1
       if D1win == 3:
-        print("d1 win")
-        KeepGoing = False
+        Win()
         
     if value in d2:
       D2win += 1
       if D2win == 3:
-        print("d2 win")
-        KeepGoing = False
-    
+        Win()
         
-if len(UsedNum) == 9:
-  print("You Tied")
-  print("Better Luck Next Time")
+  R1win = 0
+  R2win = 0
+  R3win = 0
+  C1win = 0
+  C2win = 0
+  C3win = 0
+  D1win = 0
+  D2win = 0
+  
+  for value in CompPickedNum:
+    if value in row1:
+      R1win += 1
+      if R1win == 3:
+        CompWin()
+        
+    if value in row2:
+      R2win += 1
+      if R2win == 3:
+        CompWin()
+        
+    if value in row3:
+      R3win += 1
+      if R3win == 3:
+        CompWin()
+        
+    if value in column1:
+      C1win += 1
+      if C1win == 3:
+        CompWin()
+        
+    if value in column2:
+      C2win += 1
+      if C2win == 3:
+        CompWin()
+        
+    if value in column3:
+      C3win += 1
+      if C3win == 3:
+        CompWin()
+        
+    if value in d1:
+      D1win += 1
+      if D1win == 3:
+        CompWin()
+  
+        
+  if len(UsedNum) == 9:
+    print("You Tied")
+    print("Better Luck Next Time")
     
