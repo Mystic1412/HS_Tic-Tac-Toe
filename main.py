@@ -9,7 +9,7 @@ def UserMove():
   global board
   global UsedNum
   global UserPickedNum
-  userX = int(input("Pick a number for your position: "))
+  userX = abs(int(input("Pick a number for your position: ")))
   while (userX in UsedNum) == True:
     print("\ntry again")
     userX = int(input("Pick a number for your position: "))
@@ -82,16 +82,86 @@ if Comp_or_Human == 0:
 elif Comp_or_Human == 1:
   print('Computer First\n')
 #--------------------------
-Winning = [[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,6,9]]
 
-while len(UsedNum) != 9:
+row1 = [1,2,3]
+row2 = [4,5,6]
+row3 = [7,8,9]
+column1 = [1,4,7]
+column2 = [2,5,8]
+column3 = [3,6,9]
+d1 = [1,5,9]
+d2 = [3,6,9]
+
+
+
+print(UserPickedNum)
+KeepGoing = True
+
+while len(UsedNum) != 9 and KeepGoing == True:   
   if Comp_or_Human == 0:
     UserMove()
     Comp_or_Human += 1
   elif Comp_or_Human == 1:
     CompMove()
     Comp_or_Human -= 1
-
+  R1win = 0
+  R2win = 0
+  R3win = 0
+  C1win = 0
+  C2win = 0
+  C3win = 0
+  D1win = 0
+  D2win = 0
+  
+  for value in row1:
+    if value in UserPickedNum:
+      R1win += 1
+      if R1win == 3:
+        print("r1 wins")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      R2win += 1
+      if R2win == 3:
+        print("r2 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      R3win += 1
+      if R3win == 3:
+        print("r3 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      C1win += 1
+      if C1win == 3:
+        print("c1 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      C2win += 1
+      if C2win == 3:
+        print("c2 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      C3win += 1
+      if C3win == 3:
+        print("c3 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      D1win += 1
+      if D1win == 3:
+        print("d1 win")
+        KeepGoing = False
+        
+    if value in UserPickedNum:
+      D2win += 1
+      if D2win == 3:
+        print("d2 win")
+        KeepGoing = False
+        
 if len(UsedNum) == 9:
   print("You Tied")
   print("Better Luck Next Time")
