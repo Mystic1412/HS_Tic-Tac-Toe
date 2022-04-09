@@ -210,7 +210,6 @@ while len(UsedNum) != 9 and KeepGoing == True:
         CompWin()
   
         
-  if len(UsedNum) == 9:
+  if len(UsedNum) == 9 and KeepGoing == True:
     print("You Tied")
     print("Better Luck Next Time")
-    
