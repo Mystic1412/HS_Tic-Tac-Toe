@@ -208,6 +208,11 @@ while len(UsedNum) != 9 and KeepGoing == True:
       D1win += 1
       if D1win == 3:
         CompWin()
+
+    if value in d2:
+      D2win += 1
+      if D2win == 3:
+        CompWin()
   
         
   if len(UsedNum) == 9 and KeepGoing == True:
